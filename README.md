@@ -1,0 +1,22 @@
+# AI To Work — isolated revision preview
+
+The original design, stylesheet rules and embedded image bytes are preserved. This is a **preview**, not a production booking service. It does not save customer requests, take payment, or send messages. Every route is noindex; no real credentials or customer information are included.
+
+## Run
+Node 22+; no external dependencies required.
+
+```sh
+npm run build
+npm test
+npm run dev
+```
+
+## Deploy
+Build output is `dist/server/index.js`, a Cloudflare Worker ES module. The Sites hosting manifest is `.openai/hosting.json`; its ID belongs only to the isolated preview. Deployment ZIP includes source, assets embedded in HTML, compiled Worker, tests and manifest. Do not copy the preview ID over another Site. No D1 binding is required for the preview. `drizzle/` preserves the original request schema for reference; do not activate it without a reviewed data policy and production workflow.
+
+`internal/` contains offline, synthetic test models and communication templates. These are not public routes, connected integrations, or operational guarantees. Private draft agreements and legal review documents are delivered separately and are deliberately absent from public source and deployment routes.
+
+The original website source is preserved on `original-before-2026-11-28-revision`. Complete original compiled files are also in the separately supplied original backup ZIP.
+
+## Launch blockers
+Payment provider and merchant verification; durable calendar/booking/payment reconciliation; approved agreement and acceptance storage; final privacy/retention policy; transactional email and newsletter delivery; sender postal address/unsubscribe; operational validation of Health Department; real integration and device/accessibility testing. Do not enable payment or promise these features from this preview.

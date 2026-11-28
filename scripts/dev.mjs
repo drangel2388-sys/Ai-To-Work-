@@ -1,0 +1,3 @@
+import http from 'node:http';
+import worker from '../dist/server/index.js';
+http.createServer(async(req,res)=>{try{const body=[];for await(const chunk of req)body.push(chunk);const r=await worker.fetch(new Request(`http://${req.headers.host}${req.url}`,{method:req.method,headers:req.headers,...(['GET','HEAD'].includes(req.method)?{}:{body:Buffer.concat(body)})}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()))}catch{res.writeHead(500);res.end('Preview error')}}).listen(Number(process.argv[process.argv.indexOf('--port')+1]||process.env.PORT||3000),'0.0.0.0');
