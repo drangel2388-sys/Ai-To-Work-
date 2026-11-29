@@ -1,0 +1,27 @@
+name: AI To Work browser and domain audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/website-browser-check.mjs
+      - .github/workflows/website-browser-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: website-preview
+          path: release-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Audit actual release at five widths and check live domain
+        env:
+          ATW_ONE_TIME_FORM_TEST: ${{ github.event_name == 'push' && github.run_attempt == 1 && github.event.head_commit.message == 'Add website browser audit and one authorized synthetic form test' && 'yes' || 'no' }}
+        run: node scripts/website-browser-check.mjs release-source
