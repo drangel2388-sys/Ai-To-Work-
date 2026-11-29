@@ -19,4 +19,4 @@ Build output is `dist/server/index.js`, a Cloudflare Worker ES module. The Sites
 The original website source is preserved on `original-before-2026-11-28-revision`. Complete original compiled files are also in the separately supplied original backup ZIP.
 
 ## Launch blockers
-Square Free merchant verification and manual invoice workflow; durable email-request delivery; approved agreement and acceptance storage; final privacy/retention policy; transactional email and newsletter delivery; sender postal address/unsubscribe; operational validation of Health Department; real integration and device/accessibility testing. Do not enable payment or promise these features from this preview.
+Square Free merchant verification and manual invoice workflow; durable email-request delivery; approved agreement and acceptance storage; final privacy/retention policy; transactional email and newsletter delivery; sender postal address/unsubscribe; operational validation of Diagnostic Department; real integration and device/accessibility testing. Do not enable payment or promise these features from this preview.
