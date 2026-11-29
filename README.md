@@ -1,6 +1,9 @@
 # AI To Work — live static release
+
+Verification — November 29, 2026: GitHub Pages release ee51c3fb deployed successfully. Browser audit 46293190002 verified public DNS (GitHub Pages addresses), HTTPS HTTP 200, 25 page/viewport checks (320, 390, 768, 1024, 1440 px), and exactly one owner-authorized fictional live appointment form submission. Business Gmail receipt independently verified, authenticated Formspree notification (DKIM/SPF/DMARC pass); marked test, excluded from customer intake. No real customer or payment data used. These results establish the tested path, not ongoing uptime or all-device coverage. Questionnaire gate is offline only; no paid booking invitation backend connected. Development preflight 46293317457 passed.
+
 Official domain: https://aitowork.co. GitHub Pages serves this branch. Development source: main. Original backup: original-before-2026-11-28-revision.
-- Live appointment form posts to owner-approved Formspree; no checkout, payment or automatic confirmation. Provider acceptance is not proof of inbox delivery. Verify inbox delivery in a controlled test before launch.
+- Live appointment form posts to owner-approved Formspree; no checkout, payment or automatic confirmation. Provider acceptance alone is not proof of inbox delivery; the controlled synthetic test above independently verified the receipt.
 - Optional questionnaire remains disabled until paid-confirmed-booking access and privacy gates are verified. Do not submit questionnaire data through the booking endpoint.
 - Complimentary Diagnostic Department is planned and pending live validation.
 - Square Free individual invoices are planned; owner merchant verification and launch clearance are pending.
