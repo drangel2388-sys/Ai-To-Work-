@@ -9,7 +9,7 @@ Verification — November 29, 2026: GitHub Pages release ee51c3fb deployed succe
 - Appointment form posts to owner-approved Formspree. Browser confirmation requires successful HTTP and explicit provider `ok:true`; controlled live inbox delivery passed; broader abuse controls and retention remain to be reviewed. Legacy Worker POST /book and D1/outbox examples are offline only, not production infrastructure.
 - Search indexing intentionally remains disabled by owner instruction. No payment on website. Square Free manual invoice only after owner verification, legal/launch clearance, agreement acceptance and compatibility/availability checks; full verified payment before confirmation.
 - Questionnaire: development contains the revised three-section design, now disabled to fail closed. The offline invitation gate is prepared but needs a private live backend before activation; the release branch remains disabled. Shared public Formspree endpoint and a typed email are not access control. No customer records in public GitHub.
-- Diagnostic Department: complimentary planned inclusion, not operational. Synthetic checks only; require live assistant/platform evidence and owner clearance before removing pending wording.
+- Diagnostic Department: complimentary Muse project, approved for inclusion by the owner on November 29, 2026. The owner confirmed it is ready; repository tests cover synthetic diagnostic logic only and are not independent live Muse tests. Do not promise unattended monitoring or automatic repairs beyond supported capabilities.
 - Latest explicit owner pricing approval (Nov 28): $250/90 minutes including two standard modules and two separate starter routines; $29/additional standard module, $99/second household member, $25/extra device, $29/custom routine, $75/30 minutes additional training. All additional charges require approval. Older $125 assistant, $99+ automation/organization, $75 integration/follow-up and $199+ advanced integration schedule remains historical; do not advertise or combine with current fixed add-ons without owner clarification. Diagnostic Department is complimentary, not a $49 premium module. AI subscription charges separate.
 
 Historical implementation notes below remain for traceability; where inconsistent, the current operational state above controls.
@@ -39,7 +39,7 @@ The production service is deliberately NOT imported by the deployed preview Work
 - Reviewed service agreement/cancellation terms and server-recorded digital acknowledgment.
 - Square Free selected: owner account verification still required. Use manually emailed individual Square invoices after agreement acceptance. No custom gateway/API or checkout. Full payment before confirmation; no deposit, partial payment, recurring billing or automatic gratuity request.
 - Confirmed appointment storage for receipt, preparation/questionnaire delivery and reminders at 24 hours and two hours; cancel/reschedule handling and Pacific DST verification.
-- Earlier legal/privacy and operational Health Department launch requirements remain unchanged. No services or subscriptions purchased.
+- Earlier legal/privacy launch requirements remain unchanged. The owner has approved the Diagnostic Department as a Muse project; no independent live platform test is claimed. No services or subscriptions purchased.
 
 D1 transaction reference: https://developers.cloudflare.com/d1/worker-api/d1-database/
 
