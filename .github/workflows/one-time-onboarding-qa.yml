@@ -1,0 +1,36 @@
+name: One-time fictional onboarding submission QA
+on:
+  push:
+    branches: [onboarding-submission-qa]
+permissions:
+  contents: read
+jobs:
+  test-submission:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify public onboarding page and test isolated form submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --max-time 20 https://aitowork.co/questionnaire.html -o /tmp/atw_q.html
+          grep -q 'onboarding_preferences_only' /tmp/atw_q.html
+          grep -q 'name="form_purpose"' /tmp/atw_q.html
+          grep -q 'type="submit">Submit my answers' /tmp/atw_q.html
+          echo "Published questionnaire markup found."
+          status=$(curl --silent --show-error --max-time 25 -o /tmp/formspree_response.json -w '%{http_code}' \
+            -H 'Accept: application/json' -H 'Origin: https://aitowork.co' -H 'Referer: https://aitowork.co/questionnaire.html' \
+            --data-urlencode 'email=hello.aitowork@gmail.com' \
+            --data-urlencode 'subject=AI To Work — Optional Onboarding (NOT appointment request)' \
+            --data-urlencode 'submission_type=onboarding_preferences_only' \
+            --data-urlencode 'form_purpose=post_paid_booking_preferences_only' \
+            --data-urlencode 'perfect_outcome=FICTIONAL QA ONLY ATW-QA-20261129-NO-CUSTOMER' \
+            https://formspree.io/f/mljbkkpz)
+          echo "Formspree HTTP status: $status"
+          python3 - <<'PY'
+          import json
+          data=json.load(open('/tmp/formspree_response.json'))
+          print('Provider accepted:', data.get('ok'))
+          print('Error count:',len(data.get('errors',[])))
+          if data.get('ok') is not True:
+              raise SystemExit('Provider did not confirm acceptance')
+          PY
