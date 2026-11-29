@@ -1,0 +1,25 @@
+name: AI To Work prelaunch release verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/prelaunch-release-audit.mjs
+      - .github/workflows/prelaunch-release-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-production-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: website-preview
+          path: release-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm published branch and customer workflow are safe
+        run: node scripts/prelaunch-release-audit.mjs release-source
