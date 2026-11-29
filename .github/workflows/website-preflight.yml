@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [site-release-preflight]
+    branches: [site-release-preflight, main]
   workflow_dispatch:
 
 permissions:
