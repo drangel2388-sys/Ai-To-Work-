@@ -1,0 +1,27 @@
+name: AI To Work website preflight
+# Safe checks only. No production deployment, secrets or customer traffic.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [site-release-preflight, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: Test and build preview source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build website bundle
+        run: npm run build
+      - name: Run project tests
+        run: npm test
+      - name: Verify expected output
+        run: test -s dist/server/index.js
