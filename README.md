@@ -3,7 +3,7 @@
 The original design, stylesheet rules and embedded image bytes are preserved. This is a **preview**, not a production booking service. It does not save customer requests, take payment, or send messages. Every route is noindex; no real credentials or customer information are included.
 
 ## Run
-Node 22+; no external dependencies required.
+Node 24+; no external dependencies required.
 
 ```sh
 npm run build
@@ -19,4 +19,4 @@ Build output is `dist/server/index.js`, a Cloudflare Worker ES module. The Sites
 The original website source is preserved on `original-before-2026-11-28-revision`. Complete original compiled files are also in the separately supplied original backup ZIP.
 
 ## Launch blockers
-Payment provider and merchant verification; durable calendar/booking/payment reconciliation; approved agreement and acceptance storage; final privacy/retention policy; transactional email and newsletter delivery; sender postal address/unsubscribe; operational validation of Health Department; real integration and device/accessibility testing. Do not enable payment or promise these features from this preview.
+Square Free merchant verification and manual invoice workflow; durable email-request delivery; approved agreement and acceptance storage; final privacy/retention policy; transactional email and newsletter delivery; sender postal address/unsubscribe; operational validation of Health Department; real integration and device/accessibility testing. Do not enable payment or promise these features from this preview.

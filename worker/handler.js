@@ -7,7 +7,7 @@ export default {async fetch(req){
   if(pages[path.replace(/\/$/,'')||'/'])return page(pages[path.replace(/\/$/,'')||'/']);
   if(path==='/robots.txt')return new Response('User-agent: *\nDisallow: /\n',{headers:{'Content-Type':'text/plain'}});
   if(path==='/faq'||path==='/how-it-works')return Response.redirect(new URL(path==='/faq'?'/#faq':'/#process',url),302);
-  if(path==='/book'||path==='/book/')return page(booking.replace('__ID__',crypto.randomUUID()).replace('__TODAY__',today()));
+  if(path==='/book'||path==='/book/')return page(booking.replace('__ID__',crypto.randomUUID()).replace('__TODAY__',today()).replace('__STARTED__',String(Date.now())));
   return page('<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1><a href="/">Back to AI To Work</a></html>',404);
  }
  if(req.method!=='POST'||path!=='/book')return new Response('Method not allowed',{status:405,headers:{Allow:'GET'}});
@@ -17,7 +17,8 @@ export default {async fetch(req){
  const reader=req.body?.getReader();let size=0,chunks=[];if(!reader)return fail('Missing form.',400);
  while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>15000){await reader.cancel();return fail('Please shorten your request.',413)}chunks.push(value)}
  const body=new TextDecoder().decode(Uint8Array.from(chunks.flatMap(v=>Array.from(v))));const data=new URLSearchParams(body);
- const [id,name,email,city,date,time,goals,device,use]=['id','name','email','city','date','time','goals','device','use'].map(k=>(data.get(k)||'').trim());
- if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)||!name||name.length>100||!/^\S+@\S+\.\S+$/.test(email)||email.length>254||!city||city.length>100||!/^\d{4}-\d\d-\d\d$/.test(date)||date<today()||Number.isNaN(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||goals.length>800||!device||device.length>120||!['Personal life','Small business','Both'].includes(use))return fail('Check your contact details, device, use, and preferred Pacific date and time.',400);
- return fail('Test complete. Your details were not saved or sent. No appointment is reserved and no payment was taken.',200);
+ try{validateRequest(data)}catch(e){return fail(e.message,400)}
+ // Preview is deliberately compiled without a production delivery adapter.
+ // A validated form is not an accepted appointment request.
+ return Response.json({accepted:false,preview:true,message:'Preview check complete. Your request has NOT been submitted; no email was sent and no information was saved. No appointment is confirmed and no payment is required.'},{headers:{'Cache-Control':'no-store'}});
 }}

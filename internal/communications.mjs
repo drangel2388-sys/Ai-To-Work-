@@ -1,7 +1,6 @@
 export const sender='hello.aitowork@gmail.com';
 export const templates={
  confirmation:['Your AI To Work appointment is confirmed','Hi {{name}}, your 90-minute appointment is confirmed for {{appointment}} at {{location}}. Your booking reference is {{reference}}. Reply here for help.'],
- receipt:['Your AI To Work payment receipt','We received {{amount}} for your approved setup. Receipt: {{receiptUrl}}. Booking reference: {{reference}}.'],
  preparation:['Getting ready for your AI To Work appointment','Bring your preferred device, charge it, and bring a charger if possible. Make sure you can sign into your own accounts. Think about tasks you would like help with. No previous AI experience is necessary. You enter your own passwords and verification codes.'],
  questionnaire:['Optional: tell us about your assistant','Hi {{name}}, share your preferences here: {{questionnaireUrl}}. This is entirely optional. We can discuss everything at your appointment; skipping it will not delay or change your service. Never include passwords, verification codes or sensitive financial information.'],
  reminder24:['Your AI To Work appointment is tomorrow','A reminder of your appointment: {{appointment}} at {{location}}. Bring your charged device. Reply here if you need assistance.'],
