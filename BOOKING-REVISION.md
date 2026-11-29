@@ -31,3 +31,6 @@ D1 transaction reference: https://developers.cloudflare.com/d1/worker-api/d1-dat
 
 ## Square decision incorporated
 See internal/MANUAL-SQUARE-WORKFLOW.md, internal/manual-invoice.mjs and blank internal/booking-tracker.csv. Three invoice/payment/appointment templates and all 12 statuses prepared. No Square account connection or purchase made. Prior automated payment model removed. Secure claims remain unpublished.
+
+## November 29 update — Formspree appointment requests
+The booking form now submits directly to the owner-provided Formspree endpoint https://formspree.io/f/mljbkkpz. Earlier preview-only booking statements are superseded; the legacy Worker POST /book remains a non-delivering simulation and is not used by the browser. Verify the Formspree recipient, spam settings and actual inbox receipt before inviting customers. No online payment, automatic appointment confirmation or other preview feature has been activated. Review retention and privacy policy before commercial launch.
