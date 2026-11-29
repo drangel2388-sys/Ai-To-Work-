@@ -19,9 +19,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Run project tests
-        run: npm test
       - name: Build website bundle
         run: npm run build
+      - name: Run project tests
+        run: npm test
       - name: Verify expected output
         run: test -s dist/server/index.js
