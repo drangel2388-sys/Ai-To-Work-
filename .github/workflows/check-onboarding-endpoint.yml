@@ -1,0 +1,33 @@
+name: One-time Formspree onboarding endpoint check
+on:
+  push:
+    branches: [onboarding-new-endpoint-test]
+permissions:
+  contents: read
+jobs:
+  submit-fictional-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify independent onboarding endpoint accepts fictional data
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --show-error --max-time 25 -o /tmp/form_response.json -w '%{http_code}' \
+            -H 'Accept: application/json' \
+            -H 'Origin: https://aitowork.co' \
+            -H 'Referer: https://aitowork.co/questionnaire.html' \
+            --data-urlencode 'email=hello.aitowork@gmail.com' \
+            --data-urlencode 'subject=AI To Work - Optional Onboarding QA TEST' \
+            --data-urlencode 'submission_type=onboarding_preferences_only' \
+            --data-urlencode 'form_purpose=post_paid_booking_preferences_only' \
+            --data-urlencode 'perfect_outcome=FICTIONAL TEST ATW-ONBOARD-QA-20261129-B. Ignore this response; not a customer.' \
+            https://formspree.io/f/mkjradzq)
+          echo "Form provider HTTP: $status"
+          python3 - <<'PY'
+          import json
+          data=json.load(open('/tmp/form_response.json'))
+          print("Submission accepted:", data.get("ok"))
+          if data.get("ok") is not True:
+              print("Error count:",len(data.get("errors",[])))
+              raise SystemExit(1)
+          PY
