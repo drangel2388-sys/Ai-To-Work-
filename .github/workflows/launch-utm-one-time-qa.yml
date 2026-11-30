@@ -1,0 +1,21 @@
+name: One-time live ad UTM booking attribution QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/launch-utm-one-time-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  one-authorized-fictional-request:
+    if: github.event_name == 'push' && github.event.head_commit.message == 'Run one owner-authorized synthetic UTM booking QA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify campaign source is delivered to Formspree using one fictional request
+        run: node scripts/launch-utm-one-time-qa.mjs
