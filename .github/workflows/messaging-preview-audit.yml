@@ -1,0 +1,19 @@
+name: AI To Work messaging preview audit
+on:
+  push:
+    branches: [messaging-review-2026-11-30]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify new copy and run five-width browser audit
+        run: |
+          node -e "const f=require('node:fs');const h=f.readFileSync('index.html','utf8');for(const x of ['We don’t just set it up.','We show you how to make it your own.','Personalized setup','Hands-on training','Lasting independence','Get your time back.'])if(!h.includes(x))throw Error(x);for(const p of ['book.html','modules.html'])if(!f.readFileSync(p,'utf8').includes('use and customize your assistant independently'))throw Error(p);console.log('Approved messaging present')"
+          node scripts/website-browser-check.mjs .
